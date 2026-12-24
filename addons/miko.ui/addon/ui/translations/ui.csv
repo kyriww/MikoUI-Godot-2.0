@@ -1,0 +1,34 @@
+keys,en,ru
+UI_NEWGAME,New Game,Новая Игра
+UI_RESUME,Resume,Возобновить
+UI_OPTIONS,Options,Настройка
+UI_SAVE,Save,Сохранить
+UI_SAVES,Saves,Сохранения
+UI_EXIT_TO_MENU,Exit to Menu,Выйти в Меню
+UI_EXIT_TO_DESKTOP,Exit to Desktop,Выйти в ОС
+UI_FANCHAPTER,"custom content",сторонний контент
+MAIN_INPUT,Input,Ввод
+MAIN_LANGUAGE,Language,Язык
+INPUT_SENSITIVITY,Sensitivity,Чувствительность
+INPUT_MOUSE_INVERSION,Inverse Y,Инвертировать Y
+INPUT_REBINDING,Binds,Назначение
+MAIN_GRAPHICS,Video,Графика
+DISPLAY_SCALING,Render scale,Размер рендера
+DISPLAY_FULLSCREEN,Fullscreen,Полноэкранный режим
+DISPLAY_RESOLUTION,Resolution,Разрешение
+DISPLAY_GAMMA,Gamma,Гамма
+DISPLAY_CONTRAST,Contrast,Контраст
+DISPLAY_SATURATION,Saturation,Насыщенность
+DISPLAY_VSYNC,VSync,VSync
+DISPLAY_FPSCAP,FPS cap,Макс. FPS
+MAIN_AUDIO,Audio,Аудио
+AUDIO_MASTER,Master,Мастер-канал
+AUDIO_MUSIC,Music,Музыка
+AUDIO_SFX,SFX,Эффекты
+AUDIO_AMB,Ambience,Фон
+UNI_LOAD,Load,Загрузить
+UNI_SAVE,Save,Сохранить
+UNI_DEL,Delete,Удалить
+UNI_CLEAR,Clear,Очистить
+UNI_RUN,Run,Запустить
+LANGUAGE_WARN,"Translation may be innacurate.","Перевод может быть неточным."

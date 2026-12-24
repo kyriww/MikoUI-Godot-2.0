@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cifkke7e63yi2"]
+
+[ext_resource type="Script" uid="uid://d1172085gashk" path="res://addons/miko.ui/addon/scripts/ui/scrnbrowser.gd" id="1_urjmr"]
+[ext_resource type="PackedScene" uid="uid://b55kwyydfqci1" path="res://addons/miko.ui/addon/ui/cards/scrncard.tscn" id="2_c7ng5"]
+[ext_resource type="PackedScene" uid="uid://dpuifr0762vfp" path="res://addons/miko.ui/addon/ui/elements/carousel_container.tscn" id="3_c7ng5"]
+
+[node name="scrnbrowser" type="Panel" unique_id=834649770 node_paths=PackedStringArray("screenscont")]
+custom_minimum_size = Vector2(720, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -250.0
+offset_right = 360.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_urjmr")
+screenscont = NodePath("MarginContainer/VBoxContainer/Panel2/MarginContainer/CarouselContainer")
+screencard = ExtResource("2_c7ng5")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=503687484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1080465570]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1951688323]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Panel" unique_id=2004008955]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"H1"
+text = "SCRN_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1267671620]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel2" unique_id=408662306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CarouselContainer" parent="MarginContainer/VBoxContainer/Panel2/MarginContainer" unique_id=1228838221 instance=ExtResource("3_c7ng5")]
+layout_mode = 2
+
+[node name="scrncard" parent="MarginContainer/VBoxContainer/Panel2/MarginContainer/CarouselContainer" unique_id=977522675 instance=ExtResource("2_c7ng5")]
+layout_mode = 2

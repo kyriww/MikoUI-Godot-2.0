@@ -1,0 +1,209 @@
+[gd_resource type="Theme" format=3 uid="uid://c6k03lqypgy07"]
+
+[ext_resource type="StyleBox" uid="uid://de6tqg0rrnnum" path="res://addons/miko.ui/addon/ui/styles/disabled.tres" id="1_apho6"]
+[ext_resource type="StyleBox" uid="uid://bmwrm0wteu1dq" path="res://addons/miko.ui/addon/ui/styles/hover.tres" id="2_5nlop"]
+[ext_resource type="StyleBox" uid="uid://d1wy6ch1da6dl" path="res://addons/miko.ui/addon/ui/styles/focus.tres" id="2_72f18"]
+[ext_resource type="StyleBox" uid="uid://50abode7rh7f" path="res://addons/miko.ui/addon/ui/styles/normal.tres" id="3_rq878"]
+[ext_resource type="StyleBox" uid="uid://psvfdl3ofxme" path="res://addons/miko.ui/addon/ui/styles/pressed.tres" id="4_0xhwu"]
+[ext_resource type="StyleBox" uid="uid://ca70c3t4a53yv" path="res://addons/miko.ui/addon/ui/styles/def.stylebox" id="6_3ni33"]
+[ext_resource type="StyleBox" uid="uid://nua5gt61ktjw" path="res://addons/miko.ui/addon/ui/styles/window_border.tres" id="10_apho6"]
+[ext_resource type="StyleBox" uid="uid://cu346gbb0gsoc" path="res://addons/miko.ui/addon/ui/styles/separatorh.tres" id="11_38jq5"]
+[ext_resource type="StyleBox" uid="uid://w3ywow57uvag" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderfill.tres" id="12_38jq5"]
+[ext_resource type="StyleBox" uid="uid://b0uxn5tqqklrc" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderhigh.tres" id="13_h55g5"]
+[ext_resource type="StyleBox" uid="uid://lp4h43qlge6c" path="res://addons/miko.ui/addon/ui/styles/modern/dark/slider.tres" id="14_wgc5a"]
+[ext_resource type="StyleBox" uid="uid://boawjs5mq16le" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderfillv.tres" id="15_8wlip"]
+[ext_resource type="StyleBox" uid="uid://kvrh6tjdvhe3" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderhighv.tres" id="16_wuqyk"]
+[ext_resource type="StyleBox" uid="uid://brncrmm5hkw6i" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderv.tres" id="17_ic27q"]
+[ext_resource type="StyleBox" uid="uid://bt6o4ilm4q6ln" path="res://addons/miko.ui/addon/ui/styles/tabcs.stylebox" id="20_bm2rg"]
+[ext_resource type="FontFile" uid="uid://e7udd0uduc77" path="res://addons/miko.ui/addon/ui/font/IBM_Plex_Mono/IBMPlexMono-Regular.ttf" id="27_vsjha"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h55g5"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.056291588, 0.05629161, 0.05629155, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.21950099, 0.21950105, 0.21950084, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4bwc"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_h55g5"]
+color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+vertical = true
+
+[resource]
+default_font = ExtResource("27_vsjha")
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_h55g5")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/styles/disabled = ExtResource("1_apho6")
+Button/styles/disabled_mirrored = ExtResource("1_apho6")
+Button/styles/focus = ExtResource("2_72f18")
+Button/styles/hover = ExtResource("2_5nlop")
+Button/styles/hover_mirrored = ExtResource("2_5nlop")
+Button/styles/hover_pressed = ExtResource("2_5nlop")
+Button/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_y4bwc")
+Button/styles/normal = ExtResource("3_rq878")
+Button/styles/normal_mirrored = ExtResource("3_rq878")
+Button/styles/pressed = ExtResource("4_0xhwu")
+Button/styles/pressed_mirrored = ExtResource("4_0xhwu")
+CheckBox/icons/checked = null
+CheckBox/icons/radio_checked = null
+CheckBox/icons/radio_unchecked = null
+CheckBox/icons/unchecked = null
+CheckButton/icons/checked = null
+CheckButton/icons/checked_disabled = null
+CheckButton/icons/checked_disabled_mirrored = null
+CheckButton/icons/checked_mirrored = null
+CheckButton/icons/unchecked = null
+CheckButton/icons/unchecked_disabled = null
+CheckButton/icons/unchecked_disabled_mirrored = null
+CheckButton/icons/unchecked_mirrored = null
+ColorPickerButton/styles/normal = ExtResource("6_3ni33")
+FileDialog/icons/create_folder = null
+FileDialog/icons/file = null
+FileDialog/icons/file_thumbnail = null
+FileDialog/icons/folder = null
+FileDialog/icons/folder_thumbnail = null
+FileDialog/icons/toggle_hidden = null
+FileDialog/styles/embedded_border = ExtResource("10_apho6")
+FileDialog/styles/embedded_unfocused_border = ExtResource("10_apho6")
+FileDialog/styles/panel = ExtResource("6_3ni33")
+FoldableContainer/styles/focus = ExtResource("6_3ni33")
+FoldableContainer/styles/panel = ExtResource("6_3ni33")
+FoldableContainer/styles/title_collapsed_hover_panel = ExtResource("2_5nlop")
+FoldableContainer/styles/title_collapsed_panel = ExtResource("6_3ni33")
+FoldableContainer/styles/title_hover_panel = ExtResource("2_5nlop")
+FoldableContainer/styles/title_panel = ExtResource("6_3ni33")
+GraphEdit/styles/menu_panel = ExtResource("6_3ni33")
+GraphEdit/styles/panel = ExtResource("6_3ni33")
+GraphEdit/styles/panel_focus = ExtResource("6_3ni33")
+GraphNode/styles/panel = ExtResource("6_3ni33")
+GraphNode/styles/panel_focus = ExtResource("6_3ni33")
+GraphNode/styles/panel_selected = ExtResource("6_3ni33")
+GraphNode/styles/slot = ExtResource("6_3ni33")
+GraphNode/styles/slot_selected = ExtResource("6_3ni33")
+GraphNode/styles/titlebar = ExtResource("3_rq878")
+GraphNode/styles/titlebar_selected = ExtResource("2_5nlop")
+GridContainer/constants/h_separation = 5
+GridContainer/constants/v_separation = 5
+HBoxContainer/constants/separation = 5
+HScrollBar/styles/grabber = ExtResource("3_rq878")
+HScrollBar/styles/grabber_highlight = ExtResource("3_rq878")
+HScrollBar/styles/grabber_pressed = ExtResource("3_rq878")
+HScrollBar/styles/scroll = ExtResource("4_0xhwu")
+HScrollBar/styles/scroll_focus = ExtResource("4_0xhwu")
+HSeparator/styles/separator = ExtResource("11_38jq5")
+HSlider/icons/grabber = null
+HSlider/icons/grabber_disabled = null
+HSlider/icons/grabber_highlight = null
+HSlider/styles/grabber_area = ExtResource("12_38jq5")
+HSlider/styles/grabber_area_highlight = ExtResource("13_h55g5")
+HSlider/styles/slider = ExtResource("14_wgc5a")
+HeaderLarge/font_sizes/font_size = 28
+Label/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/styles/normal = ExtResource("3_rq878")
+LineEdit/styles/read_only = ExtResource("4_0xhwu")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+MenuButton/styles/disabled = ExtResource("1_apho6")
+MenuButton/styles/focus = null
+MenuButton/styles/hover = ExtResource("2_5nlop")
+MenuButton/styles/normal = ExtResource("3_rq878")
+MenuButton/styles/pressed = ExtResource("4_0xhwu")
+OptionButton/styles/disabled = ExtResource("1_apho6")
+OptionButton/styles/disabled_mirrored = ExtResource("1_apho6")
+OptionButton/styles/focus = null
+OptionButton/styles/hover = ExtResource("2_5nlop")
+OptionButton/styles/hover_mirrored = ExtResource("2_5nlop")
+OptionButton/styles/hover_pressed = ExtResource("2_5nlop")
+OptionButton/styles/hover_pressed_mirrored = ExtResource("2_5nlop")
+OptionButton/styles/normal = ExtResource("3_rq878")
+OptionButton/styles/normal_mirrored = ExtResource("3_rq878")
+OptionButton/styles/pressed = ExtResource("4_0xhwu")
+OptionButton/styles/pressed_mirrored = ExtResource("4_0xhwu")
+Panel/styles/panel = ExtResource("6_3ni33")
+PopupMenu/icons/checked = null
+PopupMenu/icons/checked_disabled = null
+PopupMenu/icons/radio_checked = null
+PopupMenu/icons/radio_checked_disabled = null
+PopupMenu/icons/radio_unchecked = null
+PopupMenu/icons/radio_unchecked_disabled = null
+PopupMenu/icons/unchecked = null
+PopupMenu/icons/unchecked_disabled = null
+PopupMenu/styles/hover = ExtResource("2_5nlop")
+PopupMenu/styles/panel = ExtResource("3_rq878")
+ProgressBar/styles/background = ExtResource("6_3ni33")
+ProgressBar/styles/fill = ExtResource("3_rq878")
+SpinBox/icons/down = null
+SpinBox/icons/down_disabled = null
+SpinBox/icons/down_hover = null
+SpinBox/icons/down_pressed = null
+SpinBox/icons/up = null
+SpinBox/icons/up_disabled = null
+SpinBox/icons/up_hover = null
+SpinBox/icons/up_pressed = null
+TabContainer/styles/panel = ExtResource("6_3ni33")
+TabContainer/styles/tab_disabled = ExtResource("1_apho6")
+TabContainer/styles/tab_hovered = ExtResource("6_3ni33")
+TabContainer/styles/tab_selected = ExtResource("20_bm2rg")
+TabContainer/styles/tab_unselected = ExtResource("6_3ni33")
+TabContainer/styles/tabbar_background = ExtResource("6_3ni33")
+TextEdit/styles/normal = ExtResource("3_rq878")
+TextEdit/styles/read_only = ExtResource("4_0xhwu")
+TooltipPanel/styles/panel = ExtResource("6_3ni33")
+Tree/icons/arrow = null
+Tree/icons/arrow_collapsed = null
+Tree/icons/arrow_collapsed_mirrored = null
+Tree/icons/checked = null
+Tree/icons/checked_disabled = null
+Tree/icons/indeterminate = null
+Tree/icons/indeterminate_disabled = null
+Tree/icons/select_arrow = null
+Tree/icons/unchecked = null
+Tree/icons/unchecked_disabled = null
+Tree/icons/updown = null
+Tree/styles/button_hover = ExtResource("3_rq878")
+Tree/styles/button_pressed = ExtResource("4_0xhwu")
+Tree/styles/custom_button = ExtResource("3_rq878")
+Tree/styles/custom_button_hover = ExtResource("2_5nlop")
+Tree/styles/custom_button_pressed = ExtResource("4_0xhwu")
+Tree/styles/focus = ExtResource("2_72f18")
+Tree/styles/hovered = ExtResource("2_5nlop")
+Tree/styles/hovered_dimmed = ExtResource("2_5nlop")
+Tree/styles/hovered_selected = ExtResource("2_5nlop")
+Tree/styles/hovered_selected_focus = ExtResource("2_5nlop")
+Tree/styles/panel = ExtResource("6_3ni33")
+Tree/styles/selected = ExtResource("3_rq878")
+Tree/styles/selected_focus = ExtResource("3_rq878")
+Tree/styles/title_button_hover = ExtResource("2_5nlop")
+Tree/styles/title_button_normal = ExtResource("3_rq878")
+Tree/styles/title_button_pressed = ExtResource("4_0xhwu")
+VBoxContainer/constants/separation = 5
+VScrollBar/constants/padding_left = 5
+VScrollBar/constants/padding_right = 5
+VScrollBar/styles/grabber = ExtResource("3_rq878")
+VScrollBar/styles/grabber_highlight = ExtResource("3_rq878")
+VScrollBar/styles/grabber_pressed = ExtResource("3_rq878")
+VScrollBar/styles/scroll = ExtResource("4_0xhwu")
+VScrollBar/styles/scroll_focus = ExtResource("4_0xhwu")
+VSeparator/styles/separator = SubResource("StyleBoxLine_h55g5")
+VSlider/icons/grabber = null
+VSlider/icons/grabber_disabled = null
+VSlider/icons/grabber_highlight = null
+VSlider/styles/grabber_area = ExtResource("15_8wlip")
+VSlider/styles/grabber_area_highlight = ExtResource("16_wuqyk")
+VSlider/styles/slider = ExtResource("17_ic27q")
+Window/styles/embedded_border = ExtResource("10_apho6")
+Window/styles/embedded_unfocused_border = ExtResource("10_apho6")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dn2fgcw2ukmn4"]
+
+[ext_resource type="Script" uid="uid://bm08u2d7hf3g4" path="res://addons/miko.ui/addon/scripts/ui/messagebox.gd" id="1_7fgsf"]
+
+[node name="messagebox" type="MarginContainer" unique_id=499235588]
+process_mode = 3
+z_index = 4096
+custom_minimum_size = Vector2(320, 260)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1280.0
+offset_bottom = -640.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_7fgsf")
+
+[node name="msgc" type="VBoxContainer" parent="." unique_id=1565845836]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3

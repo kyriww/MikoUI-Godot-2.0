@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bp0ab0qihisnh"]
+
+[ext_resource type="AudioStream" uid="uid://bwngreeowwr8y" path="res://addons/miko.ui/addon/sfx/ui/drip1.wav" id="1_c2h4m"]
+[ext_resource type="AudioStream" uid="uid://crwwyrg3y5aro" path="res://addons/miko.ui/addon/sfx/ui/drip2.wav" id="2_w5wmh"]
+[ext_resource type="AudioStream" uid="uid://iwjb2j7xw2cf" path="res://addons/miko.ui/addon/sfx/ui/drip3.wav" id="3_lu182"]
+[ext_resource type="AudioStream" uid="uid://dlqi4nsnm1dun" path="res://addons/miko.ui/addon/sfx/ui/drip4.wav" id="4_ddufv"]
+
+[resource]
+streams_count = 4
+stream_0/stream = ExtResource("1_c2h4m")
+stream_1/stream = ExtResource("2_w5wmh")
+stream_2/stream = ExtResource("3_lu182")
+stream_3/stream = ExtResource("4_ddufv")

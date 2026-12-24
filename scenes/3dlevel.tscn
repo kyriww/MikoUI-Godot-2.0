@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c4qgrbbl058a"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_achm5"]
+
+[sub_resource type="GDScript" id="GDScript_iju8n"]
+script/source = "extends MeshInstance3D
+
+func _process(delta: float) -> void:
+	self.rotation.x += delta
+	self.rotation.y += delta
+	self.rotation.z += delta
+"
+
+[sub_resource type="Environment" id="Environment_wsve5"]
+background_mode = 1
+ssr_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+adjustment_enabled = true
+
+[node name="3Dlevel" type="Node3D" unique_id=1704615045]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1753054570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8292658)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=523272760]
+mesh = SubResource("BoxMesh_achm5")
+script = SubResource("GDScript_iju8n")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=865471693]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1308893271]
+environment = SubResource("Environment_wsve5")

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cy1qj8q6g6fg7"]
+
+[ext_resource type="Script" uid="uid://dldqwjudr13w5" path="res://addons/miko.ui/addon/scripts/ui/saves.gd" id="1_utnvt"]
+
+[node name="Saves" type="Panel" unique_id=1167547450 node_paths=PackedStringArray("confirmdialog", "savescont")]
+z_index = 1
+custom_minimum_size = Vector2(900, 700)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -350.0
+offset_right = 360.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_utnvt")
+confirmdialog = NodePath("ConfirmationDialog")
+savescont = NodePath("MarginContainer/VBoxContainer/ScrollContainer/GridContainer")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=699199313]
+title = "are_you_sure"
+ok_button_text = "dialog_ok"
+dialog_text = "delete_sav"
+cancel_button_text = "dialog_cancel"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=301945563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=618980277]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1577362069]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1111421931]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

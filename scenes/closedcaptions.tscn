@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cyirsmffyjp6y"]
+
+[ext_resource type="Script" uid="uid://bheceda13bh1e" path="res://scenes/2.gd" id="1_u54aw"]
+
+[node name="Closedcaptions" type="Control" unique_id=473042364]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1082971600]
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -64.0
+offset_right = 128.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u54aw")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=263474073]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=6872310]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer" unique_id=1458467272]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "...CC..."
+clear_button_enabled = true
+shortcut_keys_enabled = false
+selecting_enabled = false
+secret_character = "*"
+
+[node name="Container" type="Container" parent="Panel/MarginContainer/VBoxContainer" unique_id=1594083381]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1344412952]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=830318625]
+layout_mode = 2
+text = "Press ARROW UP to send.
+Esc to Exit."

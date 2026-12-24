@@ -1,0 +1,1009 @@
+[gd_scene format=3 uid="uid://dfd5xl8vtm1dh"]
+
+[ext_resource type="Script" uid="uid://cgnxwul2t1usx" path="res://addons/miko.ui/addon/scripts/ui/settings.gd" id="1_1o0mc"]
+[ext_resource type="Theme" uid="uid://dq7m2v4w5i67a" path="res://addons/miko.ui/addon/ui/themes/modern/dark.tres" id="1_b0upj"]
+[ext_resource type="Script" uid="uid://do3fgs1rgdgod" path="res://addons/miko.ui/addon/ui/menus/hover_tab.gd" id="2_eymj6"]
+[ext_resource type="PackedScene" uid="uid://c04wh8uuqg6ta" path="res://addons/miko.ui/addon/ui/elements/counter.tscn" id="2_qr7en"]
+[ext_resource type="Script" uid="uid://ci2x7p3nm4igp" path="res://addons/miko.ui/addon/ui/menus/hover.gd" id="2_sq32m"]
+[ext_resource type="AudioStream" uid="uid://dj7768mauapt1" path="res://addons/miko.ui/addon/sfx/ui/click.wav" id="4_eymj6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_32cwf"]
+
+[sub_resource type="Theme" id="Theme_i6m3u"]
+
+[node name="Settings" type="Panel" unique_id=2000349254]
+custom_minimum_size = Vector2(900, 700)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -350.0
+offset_right = 450.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_b0upj")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_32cwf")
+script = ExtResource("1_1o0mc")
+ActionsList = ["forward", "backward", "left", "right", "run", "jump", "flashlight", "interact"]
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=1163404890]
+unique_name_in_owner = true
+stream = ExtResource("4_eymj6")
+
+[node name="ui_game" type="Panel" parent="." unique_id=1404297716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="ui_game" unique_id=692633066]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ui_game/HBoxContainer" unique_id=1807807603]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer" unique_id=216168031]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TabContainer" type="TabContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer" unique_id=287908469]
+visible = false
+layout_mode = 2
+current_tab = 0
+
+[node name="OPTIONS_DANGEROUS" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer" unique_id=385973222]
+layout_mode = 2
+folded = true
+title = "Dangerous"
+metadata/_tab_index = 0
+
+[node name="FoldableContainer" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS" unique_id=1082912739]
+visible = false
+layout_mode = 2
+folded = true
+title = "ui_physics"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer" unique_id=556013313]
+visible = false
+layout_mode = 2
+
+[node name="ptps" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer" unique_id=2039536609]
+layout_mode = 2
+theme = SubResource("Theme_i6m3u")
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer/ptps" unique_id=1540790919]
+layout_mode = 2
+text = "performance_physics_ticks_per_second"
+
+[node name="PTPS" type="SpinBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer/ptps" unique_id=656463895]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+min_value = 5.0
+max_value = 60.0
+value = 5.0
+
+[node name="HSeparator3" type="HSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer" unique_id=1501619200]
+layout_mode = 2
+
+[node name="mps" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer" unique_id=1896686500]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer/mps" unique_id=1750606290]
+layout_mode = 2
+text = "performance_max_physics_steps_per_frame"
+
+[node name="MPS" type="SpinBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/TabContainer/OPTIONS_DANGEROUS/FoldableContainer/VBoxContainer/mps" unique_id=673445790]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+min_value = 5.0
+max_value = 16.0
+value = 5.0
+
+[node name="OPTIONS_MAIN" type="TabContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer" unique_id=1908299649 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 2
+current_tab = 0
+drag_to_rearrange_enabled = true
+tab_0/title = "s.video"
+tab_1/title = "s.audio"
+tab_2/title = "s.input"
+tab_3/title = "s.language"
+script = ExtResource("2_eymj6")
+hover_audio = NodePath("../../../../../Hover")
+
+[node name="Video" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN" unique_id=1577044156]
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "s.video"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video" unique_id=1036756483]
+layout_mode = 2
+
+[node name="FoldableContainer" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3" unique_id=821418340 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 2
+title = "s.v.display"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../Hover")
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer" unique_id=1380818675]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer" unique_id=23014546]
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer" unique_id=117889258 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel5" unique_id=185677671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel5/MarginContainer" unique_id=1825610615]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=83626200]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.d.vsync"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=1394961297]
+layout_mode = 2
+
+[node name="vsync" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=803190667 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="Panel3" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer" unique_id=1287387732 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_RES"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3" unique_id=784683415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resolution" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer" unique_id=1614189792]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=1936946135]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.d.resolution"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=1685636123]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Resolution" type="OptionButton" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=1730315291 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 6
+item_count = 8
+popup/item_0/text = "640x360"
+popup/item_0/id = 0
+popup/item_1/text = "854x480"
+popup/item_1/id = 1
+popup/item_2/text = "960x540"
+popup/item_2/id = 2
+popup/item_3/text = "1024x576"
+popup/item_3/id = 3
+popup/item_4/text = "1280x720"
+popup/item_4/id = 4
+popup/item_5/text = "1366x768"
+popup/item_5/id = 5
+popup/item_6/text = "1600x900"
+popup/item_6/id = 6
+popup/item_7/text = "1920x1080"
+popup/item_7/id = 7
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_RES"
+
+[node name="ResX" type="SpinBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=862950831]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 640.0
+max_value = 5192.0
+value = 640.0
+alignment = 1
+prefix = "X:"
+suffix = "Px"
+
+[node name="ResY" type="SpinBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=484068428]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 480.0
+max_value = 5192.0
+value = 480.0
+alignment = 1
+prefix = "Y:"
+suffix = "Px"
+
+[node name="ApplyRes" type="Button" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution" unique_id=644769642]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "<┘"
+
+[node name="Panel6" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer" unique_id=1436364270 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_FULLSCREEN"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel6" unique_id=1875949443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel6/MarginContainer" unique_id=1523011004]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel6/MarginContainer/HBoxContainer" unique_id=1035896567]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.d.fullscreen"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel6/MarginContainer/HBoxContainer" unique_id=1888258784]
+layout_mode = 2
+
+[node name="fullscreen" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel6/MarginContainer/HBoxContainer" unique_id=444868963 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+button_pressed = true
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_FULLSCREEN"
+
+[node name="FoldableContainer4" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3" unique_id=1984861328]
+layout_mode = 2
+folded = true
+title = "s.v.adjustements"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4" unique_id=1383259485]
+visible = false
+layout_mode = 2
+
+[node name="gamma" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer" unique_id=1010548175 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_SCL"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma" unique_id=926549243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="gamma" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer" unique_id=1117671286]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer/gamma" unique_id=858205222]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.a.gamma"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer/gamma" unique_id=488800970]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="gamma" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer/gamma" unique_id=573900686 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 21
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer/gamma" unique_id=1249190179 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../gamma")
+
+[node name="contrast" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer" unique_id=1833704829 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_SCL"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast" unique_id=335504807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="gamma" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer" unique_id=1506000020]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer/gamma" unique_id=217359646]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.a.contrast"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer/gamma" unique_id=792811510]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="contrast" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer/gamma" unique_id=783382131 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 21
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer/gamma" unique_id=1839965814 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../contrast")
+
+[node name="saturation" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer" unique_id=530131447 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_SCL"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation" unique_id=139071734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="gamma" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer" unique_id=1072365872]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer/gamma" unique_id=964707796]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.a.saturation"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer/gamma" unique_id=825072838]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="saturation" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer/gamma" unique_id=1421944533 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 21
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer/gamma" unique_id=769227333 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../saturation")
+
+[node name="FoldableContainer2" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3" unique_id=666322344 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 2
+folded = true
+title = "s.v.render"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../Hover")
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2" unique_id=1000886718]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer" unique_id=674440122]
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer" unique_id=1316377263 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_FPSCAP"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel4" unique_id=774774880]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="maxfps" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel4/MarginContainer" unique_id=123119778]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel4/MarginContainer/maxfps" unique_id=1196370391]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.r.maxfps"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel4/MarginContainer/maxfps" unique_id=924346490]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MFPS" type="SpinBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel4/MarginContainer/maxfps" unique_id=179898746 node_paths=PackedStringArray("hover_audio")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+min_value = 5.0
+max_value = 300.0
+value = 128.0
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../Hover")
+
+[node name="Panel" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer" unique_id=19171875 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_SCL"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel" unique_id=1121201093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="3dscaling" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel/MarginContainer" unique_id=973025550]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel/MarginContainer/3dscaling" unique_id=634258169]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "s.v.r.scaling3d"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel/MarginContainer/3dscaling" unique_id=851562358]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="scaling" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel/MarginContainer/3dscaling" unique_id=106783522 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 0.5
+tick_count = 11
+ticks_on_borders = true
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer2/MarginContainer/VBoxContainer/Panel/MarginContainer/3dscaling" unique_id=1791430734 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../scaling")
+
+[node name="FoldableContainer3" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3" unique_id=33493508 node_paths=PackedStringArray("hover_audio")]
+visible = false
+layout_mode = 2
+folded = true
+title = "Post Processing"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../Hover")
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3" unique_id=11654445]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer" unique_id=725114783]
+layout_mode = 2
+
+[node name="FoldableContainer" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer" unique_id=42660537 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 2
+folded = true
+title = "Glow"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../Hover")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer" unique_id=1568315630]
+visible = false
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer" unique_id=2103161788 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5" unique_id=721185253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5/MarginContainer" unique_id=1228811944]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=687713864]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Glow"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=1404563424]
+layout_mode = 2
+
+[node name="glow" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5/MarginContainer/vsync" unique_id=1337851952 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+button_pressed = true
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="Panel6" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer" unique_id=1430228553 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6" unique_id=695210283]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer" unique_id=1665763729]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer/vsync" unique_id=69617950]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Intensity"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer/vsync" unique_id=1577311682]
+layout_mode = 2
+
+[node name="intensity" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer/vsync" unique_id=187268764 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 8.0
+step = 0.1
+value = 0.5
+tick_count = 81
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer/vsync" unique_id=454999199 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../intensity")
+
+[node name="Panel7" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer" unique_id=120149293 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7" unique_id=359964330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer" unique_id=1193156115]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer/vsync" unique_id=506214538]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Strength"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer/vsync" unique_id=671388075]
+layout_mode = 2
+
+[node name="strength" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer/vsync" unique_id=164505079 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.1
+value = 2.0
+tick_count = 21
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer/vsync" unique_id=835443125 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../strength")
+
+[node name="Panel8" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer" unique_id=340967174 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8" unique_id=77677349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer" unique_id=1025325374]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer/vsync" unique_id=527717414]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Bloom
+"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer/vsync" unique_id=1549463186]
+layout_mode = 2
+
+[node name="bloom" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer/vsync" unique_id=173244127 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+value = 0.3
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SCL"
+
+[node name="Counter" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer/vsync" unique_id=184773531 node_paths=PackedStringArray("slider") instance=ExtResource("2_qr7en")]
+layout_mode = 2
+slider = NodePath("../bloom")
+
+[node name="vfog_fc" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer" unique_id=529898569 node_paths=PackedStringArray("hover_audio")]
+unique_name_in_owner = true
+layout_mode = 2
+folded = true
+title = "Volumetric Fog"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../Hover")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc" unique_id=1577905225]
+visible = false
+layout_mode = 2
+
+[node name="Panel10" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer" unique_id=1614800849 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10" unique_id=385348533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10/MarginContainer" unique_id=351737088]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=2053838681]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "V. Fog Enabled"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=1793630144]
+layout_mode = 2
+
+[node name="vfog" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=1577660856 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="sdfgi_fc" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer" unique_id=1915757186 node_paths=PackedStringArray("hover_audio")]
+unique_name_in_owner = true
+layout_mode = 2
+folded = true
+title = "SDFGI"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../Hover")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc" unique_id=913742151]
+visible = false
+layout_mode = 2
+
+[node name="Panel10" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer" unique_id=1660331771 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel10" unique_id=910219627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel10/MarginContainer" unique_id=1568408720]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=1247126578]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "SDFGI Enabled"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=520092987]
+layout_mode = 2
+
+[node name="sdfgi" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel10/MarginContainer/vsync" unique_id=2104716714 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="Panel9" type="Panel" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer" unique_id=650652545 groups=["setting"]]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9" unique_id=728034058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="vsync" type="HBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9/MarginContainer" unique_id=66777993]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9/MarginContainer/vsync" unique_id=940525215]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Read sky lights"
+
+[node name="VSeparator" type="VSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9/MarginContainer/vsync" unique_id=1090395437]
+layout_mode = 2
+
+[node name="read_sky_light" type="CheckBox" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9/MarginContainer/vsync" unique_id=1858944953 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../../../../../../../../Hover")
+metadata/hint_text = "HELP_VSYNC"
+
+[node name="Audio" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN" unique_id=2086893071]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "s.audio"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Audio" unique_id=1836301102]
+layout_mode = 2
+
+[node name="Sliders" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Audio/VBoxContainer" unique_id=2029814036]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="Input" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN" unique_id=770887389]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "s.input"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input" unique_id=279115013]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer" unique_id=301208955]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer/VBoxContainer" unique_id=230235591]
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="Sensa" type="HSlider" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer/VBoxContainer" unique_id=682130849 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.001
+max_value = 0.02
+step = 0.001
+value = 0.006
+tick_count = 20
+ticks_on_borders = true
+ticks_position = 3
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../../../../../../../Hover")
+metadata/hint_text = "HELP_SENS"
+
+[node name="HSeparator" type="HSeparator" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer/VBoxContainer" unique_id=1709598637]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer" unique_id=656034398]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer/ScrollContainer" unique_id=681619190]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InputMapContainer" type="GridContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Input/VBoxContainer/ScrollContainer/MarginContainer" unique_id=2011451595]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="Language" type="MarginContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN" unique_id=1300736132]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "s.language"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Language" unique_id=1175388977]
+layout_mode = 2
+
+[node name="FoldableContainer" type="FoldableContainer" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Language/VBoxContainer" unique_id=224107770]
+layout_mode = 2
+title = "s.language"
+
+[node name="LangSelect" type="OptionButton" parent="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Language/VBoxContainer/FoldableContainer" unique_id=12478944]
+unique_name_in_owner = true
+layout_mode = 2
+search_bar_enabled = true
+
+[node name="Apply" type="Button" parent="ui_game" unique_id=990246020 node_paths=PackedStringArray("hover_audio")]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"Default_Button"
+text = "Apply"
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../Hover")
+
+[node name="MAIN_LANGUAGE" type="MarginContainer" parent="." unique_id=1100053065]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 135.0
+offset_bottom = 106.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MAIN_LANGUAGE" unique_id=314186301]
+layout_mode = 2
+
+[node name="language_selector" type="OptionButton" parent="MAIN_LANGUAGE/VBoxContainer" unique_id=1548384235 node_paths=PackedStringArray("hover_audio") groups=["setting"]]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Русский"
+popup/item_1/id = 1
+script = ExtResource("2_sq32m")
+hover_audio = NodePath("../../../Hover")
+metadata/hint_text = "HELP_LANG"
+
+[node name="Label" type="Label" parent="MAIN_LANGUAGE/VBoxContainer" unique_id=1942986921]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_type_variation = &"Description"
+text = "LANGUAGE_WARN"
+vertical_alignment = 1
+
+[connection signal="pressed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer/MarginContainer/VBoxContainer/Panel3/MarginContainer/resolution/ApplyRes" to="." method="_on_apply_res_pressed"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/gamma/MarginContainer/gamma/gamma" to="." method="_on_gamma_value_changed"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/contrast/MarginContainer/gamma/contrast" to="." method="_on_contrast_value_changed"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer4/VBoxContainer/saturation/MarginContainer/gamma/saturation" to="." method="_on_saturation_value_changed"]
+[connection signal="toggled" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel5/MarginContainer/vsync/glow" to="." method="_on_glow_toggled"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel6/MarginContainer/vsync/intensity" to="." method="_on_intensity_value_changed"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel7/MarginContainer/vsync/strength" to="." method="_on_strength_value_changed"]
+[connection signal="value_changed" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/FoldableContainer/VBoxContainer/Panel8/MarginContainer/vsync/bloom" to="." method="_on_bloom_value_changed"]
+[connection signal="toggled" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/vfog_fc/VBoxContainer/Panel10/MarginContainer/vsync/vfog" to="." method="_on_vfog_toggled"]
+[connection signal="toggled" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Video/VBoxContainer3/FoldableContainer3/MarginContainer/VBoxContainer/sdfgi_fc/VBoxContainer/Panel9/MarginContainer/vsync/read_sky_light" to="." method="_on_read_sky_light_toggled"]
+[connection signal="item_selected" from="ui_game/HBoxContainer/ScrollContainer/MarginContainer/OPTIONS_MAIN/Language/VBoxContainer/FoldableContainer/LangSelect" to="." method="_on_lang_select_item_selected"]
+[connection signal="pressed" from="ui_game/Apply" to="." method="_on_apply_pressed"]

@@ -1,0 +1,446 @@
+[gd_scene format=3 uid="uid://b1ov3f7x5bnn8"]
+
+[ext_resource type="Script" uid="uid://h17vjlbo1u1g" path="res://addons/miko.ui/addon/ui/menus/game_ui.gd" id="1_5msv2"]
+[ext_resource type="Material" uid="uid://6y8oqgkarp23" path="res://addons/miko.ui/addon/render/shaders/m.tres" id="1_tu2es"]
+[ext_resource type="Script" uid="uid://dwtiggs2xwgle" path="res://addons/miko.ui/addon/scripts/ui/pause_menu.gd" id="2_6egag"]
+[ext_resource type="AudioStream" uid="uid://y5k5vfvt7sip" path="res://addons/miko.ui/addon/sfx/ui/error.wav" id="4_mmfgk"]
+[ext_resource type="AudioStream" uid="uid://bllg2fi67ajvu" path="res://addons/miko.ui/addon/sfx/tone1.wav" id="5_v1rf5"]
+[ext_resource type="PackedScene" uid="uid://dyrs2xg80mdhy" path="res://addons/miko.ui/addon/ui/elements/game_icon.tscn" id="6_5msv2"]
+[ext_resource type="Script" uid="uid://ci2x7p3nm4igp" path="res://addons/miko.ui/addon/ui/menus/hover.gd" id="6_mmfgk"]
+[ext_resource type="AudioStream" uid="uid://cklajl81b0isc" path="res://addons/miko.ui/addon/sfx/tone.wav" id="7_hy1hh"]
+[ext_resource type="Script" uid="uid://dv2lnxxqb7xgw" path="res://addons/miko.ui/addon/ui/menus/hoverb.gd" id="8_c8wfc"]
+[ext_resource type="PackedScene" uid="uid://cy1qj8q6g6fg7" path="res://addons/miko.ui/addon/ui/menus/saves.tscn" id="8_tweqb"]
+[ext_resource type="PackedScene" uid="uid://cifkke7e63yi2" path="res://addons/miko.ui/addon/ui/menus/scrnbrowser.tscn" id="9_wahut"]
+[ext_resource type="PackedScene" uid="uid://dfd5xl8vtm1dh" path="res://addons/miko.ui/addon/ui/menus/settings.tscn" id="10_v7qs0"]
+[ext_resource type="PackedScene" uid="uid://dn2fgcw2ukmn4" path="res://addons/miko.ui/addon/ui/elements/messagebox.tscn" id="11_6egag"]
+[ext_resource type="AudioStream" uid="uid://dj7768mauapt1" path="res://addons/miko.ui/addon/sfx/ui/click.wav" id="11_jacar"]
+[ext_resource type="PackedScene" uid="uid://eiap63lu3itb" path="res://addons/miko.ui/addon/ui/elements/cc_box.tscn" id="12_dcgxj"]
+[ext_resource type="Texture2D" uid="uid://crygqqd6ad1v0" path="res://addons/miko.ui/addon/images/play.svg" id="12_whj8q"]
+[ext_resource type="PackedScene" uid="uid://dxvlj8hr0pn3" path="res://addons/miko.ui/addon/ui/screens/announce.tscn" id="13_mmfgk"]
+[ext_resource type="Texture2D" uid="uid://cblcj0lcrjq08" path="res://addons/miko.ui/addon/images/settings.svg" id="13_oms3u"]
+[ext_resource type="Texture2D" uid="uid://cepxjqvvekmre" path="res://addons/miko.ui/addon/images/upload.svg" id="14_i2l04"]
+[ext_resource type="Texture2D" uid="uid://b1mgdl8evuw2t" path="res://addons/miko.ui/addon/images/download.svg" id="15_s5sn5"]
+[ext_resource type="Texture2D" uid="uid://cs8y53bfohs8t" path="res://addons/miko.ui/addon/images/cancel.svg" id="16_4cisq"]
+[ext_resource type="PackedScene" uid="uid://b82h8eeywy8eo" path="res://addons/miko.ui/addon/ui/menus/command.tscn" id="23_fsdcs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tlvbi"]
+bg_color = Color(0, 0, 0, 0.36862746)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x2sik"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtpdl"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n27dl"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="GameUI" type="CanvasLayer" unique_id=1254690066]
+script = ExtResource("1_5msv2")
+
+[node name="Command" parent="." unique_id=113341149 instance=ExtResource("23_fsdcs")]
+size_flags_vertical = 3
+
+[node name="PauseMenu" type="Panel" parent="." unique_id=1889716574 node_paths=PackedStringArray("resume", "options", "savegame", "loadgame", "quit", "open", "close", "savelabel", "settings", "saves", "fbbtn", "fbmenu", "confirmExitMenu", "warning", "gametitle", "vertitle", "desctitle")]
+process_mode = 3
+visible = false
+z_index = 990
+material = ExtResource("1_tu2es")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_6egag")
+resume = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/newgame")
+options = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/options")
+savegame = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/save")
+loadgame = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/load")
+quit = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/quit")
+open = NodePath("OpenSFX")
+close = NodePath("CloseSFX")
+savelabel = NodePath("../Label")
+settings = NodePath("Window")
+saves = NodePath("Saves")
+fbbtn = NodePath("Panel/MarginContainer/Panel/load2")
+fbmenu = NodePath("scrnbrowser")
+confirmExitMenu = NodePath("Panel/AreYouSure")
+warning = NodePath("Warning")
+gametitle = NodePath("Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/Panel2/game")
+vertitle = NodePath("Panel/VBoxContainer2/titles/ver")
+desctitle = NodePath("Panel/VBoxContainer2/titles/desc")
+metadata/_edit_horizontal_guides_ = [208.0]
+
+[node name="Hover" type="AudioStreamPlayer" parent="PauseMenu" unique_id=621649202]
+stream = ExtResource("11_jacar")
+
+[node name="OpenSFX" type="AudioStreamPlayer" parent="PauseMenu" unique_id=583864727]
+unique_name_in_owner = true
+stream = ExtResource("5_v1rf5")
+
+[node name="Warning" type="AudioStreamPlayer" parent="PauseMenu" unique_id=53494694]
+unique_name_in_owner = true
+stream = ExtResource("4_mmfgk")
+
+[node name="CloseSFX" type="AudioStreamPlayer" parent="PauseMenu" unique_id=1283823981]
+unique_name_in_owner = true
+stream = ExtResource("7_hy1hh")
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=856988076]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tlvbi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=272485215]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -120.0
+offset_right = 120.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/Panel/VBoxContainer" unique_id=789903574]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseMenu/Panel" unique_id=1720053896]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PauseMenu/Panel/MarginContainer" unique_id=2110068483]
+custom_minimum_size = Vector2(1024, 512)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxEmpty_x2sik")
+
+[node name="load2" type="Button" parent="PauseMenu/Panel/MarginContainer/Panel" unique_id=539775575 node_paths=PackedStringArray("hover_audio")]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -16.0
+offset_right = 100.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "menu where you can load your saves."
+mouse_default_cursor_shape = 2
+text = "screens"
+script = ExtResource("6_mmfgk")
+hover_audio = NodePath("../../../../Hover")
+
+[node name="AreYouSure" type="ConfirmationDialog" parent="PauseMenu/Panel" unique_id=858138116]
+oversampling_override = 1.0
+title = "are_you_sure"
+initial_position = 2
+ok_button_text = "dialog_ok"
+dialog_text = "exit_to_menu_warn"
+cancel_button_text = "dialog_cancel"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=313272580]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -91.0
+offset_right = 320.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="titles" type="VBoxContainer" parent="PauseMenu/Panel/VBoxContainer2" unique_id=1711568160]
+layout_mode = 2
+
+[node name="ver" type="Label" parent="PauseMenu/Panel/VBoxContainer2/titles" unique_id=1445831730]
+layout_mode = 2
+theme_type_variation = &"h3"
+text = "Alpha 0.1.0"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/Panel/VBoxContainer2/titles" unique_id=651900447]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer" unique_id=1582947789]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="GameIcon" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2" unique_id=432990328 instance=ExtResource("6_5msv2")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtpdl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2" unique_id=1248939851]
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1435075431]
+custom_minimum_size = Vector2(512, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n27dl")
+
+[node name="game" type="Label" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/Panel2" unique_id=190361861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 6
+theme_type_variation = &"H1"
+theme_override_font_sizes/font_size = 64
+text = "Half Life 4"
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer" unique_id=372467778]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer" unique_id=994617327]
+layout_mode = 2
+
+[node name="newgame" type="Button" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer" unique_id=234271856 node_paths=PackedStringArray("hover_audio")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "UI_RESUME"
+mouse_default_cursor_shape = 2
+text = "
+"
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../../../../../../../../Hover")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/newgame" unique_id=1246057778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("12_whj8q")
+expand_mode = 1
+
+[node name="options" type="Button" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2080338350 node_paths=PackedStringArray("hover_audio")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "UI_OPTIONS
+"
+mouse_default_cursor_shape = 2
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../../../../../../../../Hover")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/options" unique_id=283206557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("13_oms3u")
+expand_mode = 1
+
+[node name="save" type="Button" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1654756831 node_paths=PackedStringArray("hover_audio")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "UI_SAVE"
+tooltip_auto_translate_mode = 1
+mouse_default_cursor_shape = 2
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../../../../../../../../Hover")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/save" unique_id=210264083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("14_i2l04")
+expand_mode = 1
+
+[node name="load" type="Button" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1026836528 node_paths=PackedStringArray("hover_audio")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "UI_SAVES"
+mouse_default_cursor_shape = 2
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../../../../../../../../Hover")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/load" unique_id=33916312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("15_s5sn5")
+expand_mode = 1
+
+[node name="quit" type="Button" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1222800061 node_paths=PackedStringArray("hover_audio")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "UI_EXIT_TO_MENU"
+mouse_default_cursor_shape = 2
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../../../../../../../../Hover")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu/Panel/VBoxContainer2/titles/HBoxContainer/HBoxContainer2/VBoxContainer/MarginContainer/HBoxContainer/quit" unique_id=1751245211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("16_4cisq")
+expand_mode = 1
+
+[node name="desc" type="Label" parent="PauseMenu/Panel/VBoxContainer2/titles" unique_id=397400991]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.4745098)
+text = "Lorem ipsum, dolor sit amet..."
+autowrap_mode = 3
+
+[node name="Saves" parent="PauseMenu" unique_id=1167547450 instance=ExtResource("8_tweqb")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="PauseMenu/Saves" unique_id=2010349848]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="PauseMenu/Saves" unique_id=191476816 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 0
+offset_top = 700.0
+offset_right = 68.0
+offset_bottom = 732.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "< Back"
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../Hover")
+
+[node name="scrnbrowser" parent="PauseMenu" unique_id=834649770 instance=ExtResource("9_wahut")]
+visible = false
+layout_mode = 1
+size_flags_vertical = 3
+
+[node name="Window" parent="PauseMenu" unique_id=2000349254 instance=ExtResource("10_v7qs0")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+size_flags_vertical = 1
+ActionsList = ["forward", "backward", "left", "right", "flashlight", "interact", "jump", "crouch", "run"]
+
+[node name="Button3" type="Button" parent="PauseMenu/Window" unique_id=857843920 node_paths=PackedStringArray("hover_audio")]
+layout_mode = 0
+offset_top = 700.0
+offset_right = 68.0
+offset_bottom = 732.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "< Back"
+script = ExtResource("8_c8wfc")
+hover_audio = NodePath("../../Hover")
+
+[node name="Label" type="Label" parent="." unique_id=192583511]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -8.5
+offset_right = 22.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Saved!"
+
+[node name="messagebox" parent="." unique_id=499235588 instance=ExtResource("11_6egag")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 320.0
+offset_bottom = 260.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="CCBox" parent="." unique_id=26512192 instance=ExtResource("12_dcgxj")]
+anchors_preset = 7
+offset_top = -100.0
+offset_bottom = -65.0
+theme = null
+
+[node name="Announce" parent="." unique_id=756458591 instance=ExtResource("13_mmfgk")]
+visible = false
+
+[connection signal="pressed" from="PauseMenu/Saves/Button" to="PauseMenu" method="_on_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Window/Button3" to="PauseMenu" method="_on_button_pressed"]

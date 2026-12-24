@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cqnpx4vx7a4pm"]
+
+[ext_resource type="Script" uid="uid://bud545pukcu5p" path="res://addons/miko.ui/addon/scripts/ui/chaptercard.gd" id="1_m4i76"]
+[ext_resource type="Texture2D" uid="uid://cix1h1a443big" path="res://levelimages/placeholder16_9.png" id="2_nlsfg"]
+
+[node name="Card" type="Panel" unique_id=423548269 node_paths=PackedStringArray("LoadButton", "ChapterNameLabel", "warning", "Preview")]
+custom_minimum_size = Vector2(860, 612)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -306.0
+offset_right = 430.0
+offset_bottom = 306.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4i76")
+LoadButton = NodePath("MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/Button2")
+ChapterNameLabel = NodePath("MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/VBoxContainer/Label")
+warning = NodePath("Error")
+Preview = NodePath("MarginContainer/VBoxContainer/Panel2/MarginContainer/TextureRect")
+
+[node name="Error" type="AudioStreamPlayer" parent="." unique_id=2009134299]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=521584693]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1077783511]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1546290364]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_type_variation = &"Card"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel" unique_id=1708873220]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Panel/MarginContainer" unique_id=282234644]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1199685037]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1923842903]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"H1"
+text = "Chapter Name"
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1543204199]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+text = ">"
+
+[node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1712131762]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel2" unique_id=1464945369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/Panel2/MarginContainer" unique_id=279646563]
+layout_mode = 2
+texture = ExtResource("2_nlsfg")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=342278016]
+oversampling_override = 1.0
+title = "are_you_sure"
+initial_position = 1
+size = Vector2i(200, 108)
+ok_button_text = "dialog_ok"
+cancel_button_text = "dialog_cancel"

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cip05fjuyyehk"]
+
+[ext_resource type="Theme" uid="uid://c6k03lqypgy07" path="res://addons/miko.ui/addon/ui/themes/new.tres" id="1_n3ude"]
+[ext_resource type="Script" uid="uid://b4i2wc46ucu7w" path="res://addons/miko.ui/addon/scripts/ui/message.gd" id="2_x63sh"]
+[ext_resource type="AudioStream" uid="uid://bp0ab0qihisnh" path="res://addons/miko.ui/addon/sfx/ui/gurgle.tres" id="3_y1401"]
+[ext_resource type="AudioStream" uid="uid://do2pk5q6vvta3" path="res://addons/miko.ui/addon/sfx/ui/err.wav" id="4_sk0d6"]
+[ext_resource type="Texture2D" uid="uid://irxay76o1v3k" path="res://addons/miko.ui/addon/ui/images/warn.png" id="5_hgnqn"]
+[ext_resource type="Texture2D" uid="uid://bawcn3xgxltlp" path="res://addons/miko.ui/addon/ui/images/info.png" id="6_x6c3e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mh4we"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fefhd"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Panel" unique_id=79251842]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 384.0
+offset_bottom = 50.0
+theme = ExtResource("1_n3ude")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mh4we")
+script = ExtResource("2_x63sh")
+
+[node name="sfx" type="AudioStreamPlayer" parent="." unique_id=2067711946]
+unique_name_in_owner = true
+stream = ExtResource("3_y1401")
+
+[node name="warn" type="AudioStreamPlayer" parent="." unique_id=1532181082]
+unique_name_in_owner = true
+stream = ExtResource("4_sk0d6")
+
+[node name="Panel" type="Panel" parent="." unique_id=695538445]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.9765625
+anchor_right = -0.1953125
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fefhd")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1168929028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1935754541]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/HBoxContainer2" unique_id=533078491]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="alert" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer2/HBoxContainer" unique_id=2005566903]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_hgnqn")
+stretch_mode = 5
+
+[node name="info" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer2/HBoxContainer" unique_id=118616260]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_x6c3e")
+stretch_mode = 5
+
+[node name="msgtext" type="Label" parent="Panel/MarginContainer/HBoxContainer2" unique_id=2092417939]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "debug info info"
+autowrap_mode = 3

@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://ckcddfhwdbsq4"]
+
+[ext_resource type="Script" uid="uid://duaovp4mo48qh" path="res://base/scripts/ui/intro.gd" id="1_jjjr3"]
+[ext_resource type="AudioStream" path="res://base/sfx/windows-xp-exclamation-sound-by-s1h5.mp3" id="2_3swui"]
+[ext_resource type="VideoStream" uid="uid://bvld20l6mv61m" path="res://base/ui/images/startup.ogv" id="3_qd5bs"]
+
+[node name="Intro" type="Control" unique_id=281973000]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjjr3")
+
+[node name="Panel" type="Panel" parent="." unique_id=951733536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="language" type="VBoxContainer" parent="Panel" unique_id=1641180128]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -120.0
+offset_right = 250.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Panel/language" unique_id=1198659976]
+layout_mode = 2
+text = "ui_language"
+horizontal_alignment = 1
+
+[node name="language_selector" type="OptionButton" parent="Panel/language" unique_id=2117283303]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Русский"
+popup/item_1/id = 1
+
+[node name="confirmLang" type="Button" parent="Panel/language" unique_id=1220305497]
+layout_mode = 2
+text = "dialog_ok"
+
+[node name="warning" type="VBoxContainer" parent="Panel" unique_id=1116853081]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/warning" unique_id=1279614043]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[color=red] WARNING [/color]
+
+blah blah blah
+- blah
+- blah"
+horizontal_alignment = 1
+
+[node name="confirmWarning" type="Button" parent="Panel/warning" unique_id=798052423]
+layout_mode = 2
+text = "dialog_ok"
+
+[node name="license" type="VBoxContainer" parent="Panel" unique_id=651058956]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/license" unique_id=1613825137]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/license/ScrollContainer" unique_id=448850646]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+horizontal_alignment = 1
+
+[node name="confirmLicense" type="Button" parent="Panel/license" unique_id=130655695]
+layout_mode = 2
+text = "dialog_ok"
+
+[node name="volume" type="VBoxContainer" parent="Panel" unique_id=460027546]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -69.0
+offset_right = 250.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/volume" unique_id=965455391]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/volume/HBoxContainer" unique_id=504334728]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Panel/volume/HBoxContainer/VBoxContainer" unique_id=511558289]
+layout_mode = 2
+text = "general_master"
+
+[node name="HSlider" type="HSlider" parent="Panel/volume/HBoxContainer/VBoxContainer" unique_id=138908510]
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="soundtest" type="Button" parent="Panel/volume/HBoxContainer" unique_id=1587297010]
+layout_mode = 2
+text = "test."
+
+[node name="test" type="Button" parent="Panel/volume" unique_id=2103741422]
+layout_mode = 2
+text = "dialog_ok"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1974885645]
+stream = ExtResource("2_3swui")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=393623734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("3_qd5bs")
+autoplay = true
+expand = true

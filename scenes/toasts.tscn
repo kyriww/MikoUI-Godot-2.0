@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cqf5c5ymm7loi"]
+
+[ext_resource type="PackedScene" uid="uid://dn2fgcw2ukmn4" path="res://addons/miko.ui/addon/ui/elements/messagebox.tscn" id="2_kdc6j"]
+[ext_resource type="Script" uid="uid://dv12aetw0j2gi" path="res://scenes/panel.gd" id="2_tsew5"]
+
+[node name="Toasts" type="CanvasLayer" unique_id=1734683929]
+
+[node name="Panel" type="Panel" parent="." unique_id=542008802]
+custom_minimum_size = Vector2(256, 128)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -64.0
+offset_right = 128.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_tsew5")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=821953641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=957997782]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer" unique_id=148381439]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "...toast..."
+
+[node name="OptionButton" type="OptionButton" parent="Panel/MarginContainer/VBoxContainer" unique_id=99664853]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Alert"
+popup/item_0/id = 0
+popup/item_1/text = "Info"
+popup/item_1/id = 1
+
+[node name="Container" type="Container" parent="Panel/MarginContainer/VBoxContainer" unique_id=404026333]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=774869388]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1382170896]
+layout_mode = 2
+text = "Press ARROW UP to send."
+
+[node name="messagebox" parent="." unique_id=499235588 instance=ExtResource("2_kdc6j")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 320.0
+offset_bottom = 260.0
+grow_horizontal = 1
+grow_vertical = 1

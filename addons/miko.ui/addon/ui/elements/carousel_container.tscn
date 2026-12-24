@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dpuifr0762vfp"]
+
+[ext_resource type="Script" uid="uid://jagqodtd6cjb" path="res://addons/miko.ui/addon/scripts/ui/carousel.gd" id="1_plbm2"]
+[ext_resource type="PackedScene" uid="uid://d3qpne7f8s1rw" path="res://addons/miko.ui/addon/ui/elements/empty.tscn" id="2_gp3nm"]
+
+[node name="CarouselContainer" type="Container" unique_id=1228838221 node_paths=PackedStringArray("Empty")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_plbm2")
+Empty = NodePath("Empty")
+
+[node name="Empty" parent="." unique_id=765653994 instance=ExtResource("2_gp3nm")]
+layout_mode = 2

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MikoConfigLangs" format=3 uid="uid://b02qhuqsc8os8"]
+
+[ext_resource type="Script" uid="uid://ct86lcu5q2kc2" path="res://addons/miko.ui/addon/scripts/resources/lang_config.gd" id="2_ogixm"]
+
+[resource]
+script = ExtResource("2_ogixm")
+Langs = Array[String](["en", "ru"])
+metadata/_custom_type_script = "uid://ct86lcu5q2kc2"

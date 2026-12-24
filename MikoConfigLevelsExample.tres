@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MikoConfigLevels" format=3 uid="uid://12abpjl60ubv"]
+
+[ext_resource type="Script" uid="uid://nsqvs8tnwvtw" path="res://addons/miko.ui/addon/scripts/resources/miko_level.gd" id="1_onvuj"]
+[ext_resource type="Texture2D" uid="uid://0pujqp7gm8gs" path="res://levelimages/1.png" id="2_0vvgn"]
+[ext_resource type="Texture2D" uid="uid://b2h5ln6uxms4c" path="res://levelimages/2.png" id="3_w5l25"]
+[ext_resource type="Texture2D" uid="uid://divm2cs8kfiop" path="res://levelimages/3.png" id="4_guwm6"]
+[ext_resource type="Script" uid="uid://c613iua2bdhlc" path="res://addons/miko.ui/addon/scripts/resources/level_config.gd" id="5_71av5"]
+
+[sub_resource type="Resource" id="Resource_achm5"]
+script = ExtResource("1_onvuj")
+title = "3D Level"
+image = ExtResource("2_0vvgn")
+scene = "uid://c4qgrbbl058a"
+metadata/_custom_type_script = "uid://nsqvs8tnwvtw"
+
+[sub_resource type="Resource" id="Resource_55waq"]
+script = ExtResource("1_onvuj")
+title = "CC Test"
+image = ExtResource("3_w5l25")
+scene = "uid://cybj8ktql62or"
+metadata/_custom_type_script = "uid://nsqvs8tnwvtw"
+
+[sub_resource type="Resource" id="Resource_glyyd"]
+script = ExtResource("1_onvuj")
+title = "Toast Example"
+image = ExtResource("4_guwm6")
+scene = "uid://cqf5c5ymm7loi"
+metadata/_custom_type_script = "uid://nsqvs8tnwvtw"
+
+[resource]
+script = ExtResource("5_71av5")
+Levels = Array[ExtResource("1_onvuj")]([SubResource("Resource_achm5"), SubResource("Resource_55waq"), SubResource("Resource_glyyd")])
+metadata/_custom_type_script = "uid://c613iua2bdhlc"

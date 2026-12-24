@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bwnhnxi0i41sm"
+
+[deps]
+
+files=["res://addons/miko.ui/addon/ui/translations/ui.en.translation", "res://addons/miko.ui/addon/ui/translations/ui.ru.translation"]
+
+source_file="res://addons/miko.ui/addon/ui/translations/ui.csv"
+dest_files=["res://addons/miko.ui/addon/ui/translations/ui.en.translation", "res://addons/miko.ui/addon/ui/translations/ui.ru.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

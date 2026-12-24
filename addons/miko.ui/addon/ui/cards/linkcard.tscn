@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cq5yklhsu4uq7"]
+
+[ext_resource type="Script" uid="uid://bftrt68wrccrk" path="res://addons/miko.ui/addon/scripts/ui/linkcard.gd" id="1_wak2q"]
+[ext_resource type="Texture2D" uid="uid://dfh356fjqfg4k" path="res://addons/miko.ui/addon/icon.svg" id="2_xhqjo"]
+
+[node name="link" type="LinkButton" unique_id=1067729597]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_wak2q")
+
+[node name="Preview" type="TextureRect" parent="." unique_id=673824345]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+texture = ExtResource("2_xhqjo")
+expand_mode = 2

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dx4w5yjg5tsxr"]
+
+[node name="arrowsHint" type="Control" unique_id=292635734]
+custom_minimum_size = Vector2(700, 150)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 700.0
+offset_bottom = 150.0
+
+[node name="Label" type="Label" parent="." unique_id=904527231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"h2"
+text = "Use < > arrows to switch between options."
+horizontal_alignment = 1
+vertical_alignment = 1

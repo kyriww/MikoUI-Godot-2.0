@@ -1,0 +1,238 @@
+[gd_resource type="Theme" format=3 uid="uid://dq7m2v4w5i67a"]
+
+[ext_resource type="StyleBox" uid="uid://dwuy5f0tyxj6c" path="res://addons/miko.ui/addon/ui/styles/modern/dark/outline.tres" id="1_5jfqw"]
+[ext_resource type="StyleBox" uid="uid://beqsp0cmkjy16" path="res://addons/miko.ui/addon/ui/styles/modern/dark/default.tres" id="2_5jfqw"]
+[ext_resource type="StyleBox" uid="uid://dhikku6atyeb1" path="res://addons/miko.ui/addon/ui/styles/modern/dark/disabled.tres" id="3_e6s6w"]
+[ext_resource type="StyleBox" uid="uid://g5pfcjw3yyqr" path="res://addons/miko.ui/addon/ui/styles/modern/dark/background.tres" id="3_p4p7l"]
+[ext_resource type="StyleBox" uid="uid://d1wy6ch1da6dl" path="res://addons/miko.ui/addon/ui/styles/focus.tres" id="4_46cwr"]
+[ext_resource type="StyleBox" uid="uid://b7lp10ma0tfqd" path="res://addons/miko.ui/addon/ui/styles/modern/dark/destructive.tres" id="4_ssp80"]
+[ext_resource type="StyleBox" uid="uid://8pdqscxn2ae2" path="res://addons/miko.ui/addon/ui/styles/modern/dark/tpanel_bottom.tres" id="5_hjuti"]
+[ext_resource type="StyleBox" uid="uid://b41sbuv5mo35k" path="res://addons/miko.ui/addon/ui/styles/modern/dark/card.tres" id="5_ihth1"]
+[ext_resource type="StyleBox" uid="uid://b4ol4etg2bj5e" path="res://addons/miko.ui/addon/ui/styles/modern/dark/secondary.tres" id="5_p4p7l"]
+[ext_resource type="StyleBox" uid="uid://bqa51ak68sn2a" path="res://addons/miko.ui/addon/ui/styles/modern/dark/mainHover.tres" id="5_pah5g"]
+[ext_resource type="StyleBox" uid="uid://c2vysj1dmbcvl" path="res://addons/miko.ui/addon/ui/styles/modern/dark/tabelement.tres" id="6_seuma"]
+[ext_resource type="StyleBox" uid="uid://3biv6co04mug" path="res://addons/miko.ui/addon/ui/styles/modern/dark/destructiveHover.tres" id="7_hyugq"]
+[ext_resource type="StyleBox" uid="uid://dyag2swshaeom" path="res://addons/miko.ui/addon/ui/styles/modern/dark/tpanel_top.tres" id="7_ssp80"]
+[ext_resource type="StyleBox" uid="uid://dhqr6y6js3ace" path="res://addons/miko.ui/addon/ui/styles/modern/dark/separator.tres" id="9_d5b34"]
+[ext_resource type="StyleBox" uid="uid://bdy2ui1p3aomp" path="res://addons/miko.ui/addon/ui/styles/modern/dark/separatorV.tres" id="13_f2t4s"]
+[ext_resource type="StyleBox" uid="uid://bcu3mcl78c5k4" path="res://addons/miko.ui/addon/ui/styles/modern/dark/grabber.tres" id="13_liglw"]
+[ext_resource type="StyleBox" uid="uid://w3ywow57uvag" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderfill.tres" id="14_b83rh"]
+[ext_resource type="StyleBox" uid="uid://ingq3r8l15db" path="res://addons/miko.ui/addon/ui/styles/modern/dark/grabber_high.tres" id="14_ww7he"]
+[ext_resource type="StyleBox" uid="uid://b0uxn5tqqklrc" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderhigh.tres" id="15_46cwr"]
+[ext_resource type="StyleBox" uid="uid://cnisb40l8t4x5" path="res://addons/miko.ui/addon/ui/styles/modern/dark/grabber_pressed.tres" id="15_jd1n2"]
+[ext_resource type="StyleBox" uid="uid://lp4h43qlge6c" path="res://addons/miko.ui/addon/ui/styles/modern/dark/slider.tres" id="16_c8glt"]
+[ext_resource type="StyleBox" uid="uid://d6b1l0bhlc6c" path="res://addons/miko.ui/addon/ui/styles/modern/dark/scroll.tres" id="16_p023r"]
+[ext_resource type="StyleBox" uid="uid://boawjs5mq16le" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderfillv.tres" id="19_fefhd"]
+[ext_resource type="StyleBox" uid="uid://kvrh6tjdvhe3" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderhighv.tres" id="20_sdpvl"]
+[ext_resource type="StyleBox" uid="uid://brncrmm5hkw6i" path="res://addons/miko.ui/addon/ui/styles/modern/dark/sliderv.tres" id="21_k30ay"]
+[ext_resource type="FontFile" uid="uid://e7udd0uduc77" path="res://addons/miko.ui/addon/ui/font/IBM_Plex_Mono/IBMPlexMono-Regular.ttf" id="22_fefhd"]
+[ext_resource type="StyleBox" uid="uid://r5si1dnovobi" path="res://addons/miko.ui/addon/ui/styles/modern/dark/menu/hoverR.tres" id="23_sdpvl"]
+[ext_resource type="StyleBox" uid="uid://bd0w7lbolijg" path="res://addons/miko.ui/addon/ui/styles/modern/dark/menu/normalR.tres" id="24_k30ay"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b83rh"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.39215687)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssp80"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.365, 0.365, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ilkcr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pah5g"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tqu4b"]
+
+[resource]
+default_font = ExtResource("22_fefhd")
+AcceptDialog/styles/panel = ExtResource("3_p4p7l")
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/styles/disabled = ExtResource("3_e6s6w")
+Button/styles/focus = SubResource("StyleBoxFlat_b83rh")
+Button/styles/hover = ExtResource("5_p4p7l")
+Button/styles/hover_pressed = ExtResource("5_p4p7l")
+Button/styles/normal = ExtResource("1_5jfqw")
+Button/styles/pressed = ExtResource("3_e6s6w")
+Button/styles/pressed_mirrored = ExtResource("1_5jfqw")
+Card/base_type = &"Panel"
+Card/styles/panel = ExtResource("5_ihth1")
+Default_Button/base_type = &"Button"
+Default_Button/colors/font_color = Color(0, 0, 0, 1)
+Default_Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Default_Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Default_Button/styles/disabled = null
+Default_Button/styles/disabled_mirrored = null
+Default_Button/styles/focus = null
+Default_Button/styles/hover = ExtResource("5_pah5g")
+Default_Button/styles/hover_mirrored = ExtResource("5_pah5g")
+Default_Button/styles/hover_pressed = ExtResource("5_pah5g")
+Default_Button/styles/hover_pressed_mirrored = ExtResource("5_pah5g")
+Default_Button/styles/normal = ExtResource("2_5jfqw")
+Default_Button/styles/normal_mirrored = ExtResource("2_5jfqw")
+Default_Button/styles/pressed = ExtResource("2_5jfqw")
+Default_Button/styles/pressed_mirrored = ExtResource("2_5jfqw")
+Description/base_type = &"Label"
+Description/colors/font_color = Color(1, 1, 1, 0.5882353)
+Description/font_sizes/font_size = 10
+Destructive_button/base_type = &"Button"
+Destructive_button/colors/font_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/colors/font_disabled_color = Color(0.5443739, 0, 0.066334754, 1)
+Destructive_button/colors/font_focus_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/colors/font_hover_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/colors/font_hover_pressed_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/colors/icon_hover_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/colors/icon_normal_color = Color(1, 0.39215687, 0.36862746, 1)
+Destructive_button/constants/align_to_largest_stylebox = 0
+Destructive_button/constants/h_separation = 0
+Destructive_button/constants/icon_max_width = 0
+Destructive_button/constants/outline_size = 0
+Destructive_button/font_sizes/font_size = 16
+Destructive_button/styles/disabled = SubResource("StyleBoxFlat_ssp80")
+Destructive_button/styles/disabled_mirrored = null
+Destructive_button/styles/focus = ExtResource("4_46cwr")
+Destructive_button/styles/hover = ExtResource("7_hyugq")
+Destructive_button/styles/hover_mirrored = ExtResource("7_hyugq")
+Destructive_button/styles/normal = ExtResource("4_ssp80")
+Destructive_button/styles/pressed = ExtResource("4_ssp80")
+FoldableContainer/constants/h_separation = 5
+FoldableContainer/styles/focus = null
+FoldableContainer/styles/panel = ExtResource("5_hjuti")
+FoldableContainer/styles/title_collapsed_hover_panel = ExtResource("1_5jfqw")
+FoldableContainer/styles/title_collapsed_panel = ExtResource("1_5jfqw")
+FoldableContainer/styles/title_hover_panel = ExtResource("7_ssp80")
+FoldableContainer/styles/title_panel = ExtResource("7_ssp80")
+H1/base_type = &"Label"
+H1/font_sizes/font_size = 32
+HBoxContainer/constants/separation = 5
+HScrollBar/styles/grabber = ExtResource("13_liglw")
+HScrollBar/styles/grabber_highlight = ExtResource("14_ww7he")
+HScrollBar/styles/grabber_pressed = ExtResource("15_jd1n2")
+HScrollBar/styles/scroll = ExtResource("16_p023r")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_ilkcr")
+HSeparator/constants/separation = 25
+HSeparator/styles/separator = ExtResource("9_d5b34")
+HSlider/styles/grabber_area = ExtResource("14_b83rh")
+HSlider/styles/grabber_area_highlight = ExtResource("15_46cwr")
+HSlider/styles/slider = ExtResource("16_c8glt")
+Label/font_sizes/font_size = 12
+LineEdit/styles/focus = ExtResource("1_5jfqw")
+LineEdit/styles/normal = ExtResource("1_5jfqw")
+LineEdit/styles/read_only = ExtResource("3_e6s6w")
+MarginContainer/constants/margin_bottom = 15
+MarginContainer/constants/margin_left = 15
+MarginContainer/constants/margin_right = 15
+MarginContainer/constants/margin_top = 15
+MenuButton/styles/disabled = ExtResource("3_e6s6w")
+MenuButton/styles/focus = null
+MenuButton/styles/hover = ExtResource("5_p4p7l")
+MenuButton/styles/hover_pressed = ExtResource("7_ssp80")
+MenuButton/styles/normal = ExtResource("1_5jfqw")
+MenuButton/styles/pressed = ExtResource("7_ssp80")
+OptionButton/styles/hover_pressed = ExtResource("7_ssp80")
+OptionButton/styles/pressed = ExtResource("7_ssp80")
+Panel/styles/panel = ExtResource("3_p4p7l")
+PopupMenu/styles/hover = ExtResource("5_p4p7l")
+PopupMenu/styles/labeled_separator_left = ExtResource("9_d5b34")
+PopupMenu/styles/labeled_separator_right = ExtResource("9_d5b34")
+PopupMenu/styles/panel = ExtResource("5_hjuti")
+PopupMenu/styles/separator = ExtResource("9_d5b34")
+PopupPanel/styles/panel = ExtResource("3_p4p7l")
+ProgressBar/font_sizes/font_size = 1
+ProgressBar/styles/background = ExtResource("1_5jfqw")
+ProgressBar/styles/fill = ExtResource("2_5jfqw")
+TabContainer/constants/side_margin = 0
+TabContainer/constants/tab_separation = 5
+TabContainer/styles/panel = ExtResource("5_hjuti")
+TabContainer/styles/tab_disabled = ExtResource("3_e6s6w")
+TabContainer/styles/tab_focus = null
+TabContainer/styles/tab_hovered = ExtResource("3_e6s6w")
+TabContainer/styles/tab_selected = ExtResource("6_seuma")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxEmpty_pah5g")
+TabContainer/styles/tabbar_background = ExtResource("7_ssp80")
+TextEdit/styles/focus = ExtResource("1_5jfqw")
+TextEdit/styles/normal = ExtResource("1_5jfqw")
+TextEdit/styles/read_only = ExtResource("3_e6s6w")
+Tree/colors/font_color = Color(0.7, 0.7, 0.7, 1)
+Tree/colors/font_hovered_selected_color = Color(0, 0, 0, 1)
+Tree/colors/font_selected_color = Color(0, 0, 0, 1)
+Tree/styles/button_hover = null
+Tree/styles/button_pressed = null
+Tree/styles/hovered = ExtResource("1_5jfqw")
+Tree/styles/hovered_dimmed = ExtResource("3_e6s6w")
+Tree/styles/hovered_selected = ExtResource("2_5jfqw")
+Tree/styles/hovered_selected_focus = null
+Tree/styles/panel = null
+Tree/styles/selected = ExtResource("5_pah5g")
+Tree/styles/title_button_hover = ExtResource("1_5jfqw")
+Tree/styles/title_button_normal = ExtResource("1_5jfqw")
+Tree/styles/title_button_pressed = ExtResource("1_5jfqw")
+VBoxContainer/constants/separation = 5
+VScrollBar/styles/grabber = ExtResource("13_liglw")
+VScrollBar/styles/grabber_highlight = ExtResource("14_ww7he")
+VScrollBar/styles/grabber_pressed = ExtResource("15_jd1n2")
+VScrollBar/styles/scroll = ExtResource("16_p023r")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_tqu4b")
+VSeparator/constants/separation = 25
+VSeparator/styles/separator = ExtResource("13_f2t4s")
+VSlider/icons/grabber = null
+VSlider/icons/grabber_disabled = null
+VSlider/icons/grabber_highlight = null
+VSlider/styles/grabber_area = ExtResource("19_fefhd")
+VSlider/styles/grabber_area_highlight = ExtResource("20_sdpvl")
+VSlider/styles/slider = ExtResource("21_k30ay")
+Window/styles/embedded_border = ExtResource("3_p4p7l")
+Window/styles/embedded_unfocused_border = ExtResource("1_5jfqw")
+h2/base_type = &"Label"
+h2/font_sizes/font_size = 24
+h3/base_type = &"Label"
+h3/font_sizes/font_size = 16
+menu_button/base_type = &"Button"
+menu_button/colors/font_color = Color(1, 1, 1, 1)
+menu_button/colors/font_disabled_color = Color(0, 0, 0, 1)
+menu_button/colors/font_focus_color = Color(1, 1, 1, 1)
+menu_button/colors/font_hover_color = Color(0, 0, 0, 1)
+menu_button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+menu_button/colors/font_outline_color = Color(0, 0, 0, 1)
+menu_button/colors/font_pressed_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_disabled_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_focus_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_hover_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_normal_color = Color(0, 0, 0, 1)
+menu_button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+menu_button/styles/disabled = null
+menu_button/styles/disabled_mirrored = null
+menu_button/styles/focus = null
+menu_button/styles/hover = ExtResource("23_sdpvl")
+menu_button/styles/hover_mirrored = ExtResource("23_sdpvl")
+menu_button/styles/hover_pressed = ExtResource("23_sdpvl")
+menu_button/styles/hover_pressed_mirrored = ExtResource("23_sdpvl")
+menu_button/styles/normal = ExtResource("24_k30ay")
+menu_button/styles/normal_mirrored = null
+menu_button/styles/pressed = null
+menu_button/styles/pressed_mirrored = null

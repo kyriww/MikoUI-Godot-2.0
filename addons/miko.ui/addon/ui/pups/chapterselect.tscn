@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://ddg7npmdturiy"]
+
+[ext_resource type="Script" uid="uid://853c1ytuwt6l" path="res://addons/miko.ui/addon/scripts/ui/chapterselect.gd" id="1_ii3jn"]
+[ext_resource type="PackedScene" uid="uid://cqnpx4vx7a4pm" path="res://addons/miko.ui/addon/ui/cards/card.tscn" id="1_uxhd4"]
+[ext_resource type="Script" uid="uid://bym1qvgi3xscr" path="res://addons/miko.ui/addon/scripts/ui/carousel_container.gd" id="3_55waq"]
+
+[node name="Select" type="Panel" unique_id=1644734444]
+custom_minimum_size = Vector2(900, 650)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -325.0
+offset_right = 350.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ii3jn")
+levelcard = ExtResource("1_uxhd4")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2075006430]
+custom_minimum_size = Vector2(900, 650)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -325.0
+offset_right = 450.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1090388448]
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=134109797]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel2" unique_id=438396323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Container" type="Container" parent="MarginContainer/VBoxContainer/Panel2/MarginContainer" unique_id=1234837152]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_55waq")
+stack_offset = Vector2(0, 0)
+
+[node name="Warning" type="AudioStreamPlayer" parent="." unique_id=134052738]
+unique_name_in_owner = true
+
+[node name="Back" type="Button" parent="." unique_id=1195425330]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = 325.0
+offset_right = -386.0
+offset_bottom = 389.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[node name="Next" type="Button" parent="." unique_id=303128880]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 386.0
+offset_top = 324.0
+offset_right = 450.0
+offset_bottom = 388.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = ">"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

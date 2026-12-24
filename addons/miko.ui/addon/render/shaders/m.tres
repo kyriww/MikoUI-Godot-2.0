@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://6y8oqgkarp23"]
+
+[ext_resource type="Shader" uid="uid://rxcyssrtojuy" path="res://addons/miko.ui/addon/render/shaders/ui_blur.gdshader" id="1_ph3n8"]
+
+[resource]
+shader = ExtResource("1_ph3n8")
+shader_parameter/lod = 3.0000001425

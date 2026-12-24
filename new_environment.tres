@@ -1,0 +1,11 @@
+[gd_resource type="Environment" format=3 uid="uid://ch03mrfqui6qw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wsve5"]
+
+[sub_resource type="Sky" id="Sky_h7a2f"]
+sky_material = SubResource("ProceduralSkyMaterial_wsve5")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_h7a2f")
+adjustment_enabled = true

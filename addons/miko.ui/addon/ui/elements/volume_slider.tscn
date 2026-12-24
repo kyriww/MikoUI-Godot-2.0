@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cmuftt5voodgi"]
+
+[ext_resource type="PackedScene" uid="uid://c04wh8uuqg6ta" path="res://addons/miko.ui/addon/ui/elements/counter.tscn" id="1_lfp48"]
+[ext_resource type="Script" uid="uid://jy8c8w26x1kq" path="res://addons/miko.ui/addon/scripts/ui/volume_slider.gd" id="1_wxs4b"]
+[ext_resource type="AudioStream" uid="uid://dj7768mauapt1" path="res://addons/miko.ui/addon/sfx/ui/click.wav" id="3_25sha"]
+
+[node name="volume_slider_1" type="Panel" unique_id=1939958127 node_paths=PackedStringArray("channel_header", "slider", "hover_audio") groups=["setting"]]
+custom_minimum_size = Vector2(256, 64)
+script = ExtResource("1_wxs4b")
+channel_header = NodePath("MarginContainer/Master/HBoxContainer/Header")
+slider = NodePath("MarginContainer/Master/VolumeSlider")
+hover_audio = NodePath("Hover")
+metadata/hint_text = "HELP_MASTER"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1226775192]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Master" type="VBoxContainer" parent="MarginContainer" unique_id=1710755931]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Master" unique_id=1152440181]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="MarginContainer/Master/HBoxContainer" unique_id=318639206]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "AUDIO_MASTER"
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/Master/HBoxContainer" unique_id=1970721952]
+layout_mode = 2
+
+[node name="Counter" parent="MarginContainer/Master/HBoxContainer" unique_id=1249190179 node_paths=PackedStringArray("slider") instance=ExtResource("1_lfp48")]
+layout_mode = 2
+slider = NodePath("../../VolumeSlider")
+
+[node name="VolumeSlider" type="HSlider" parent="MarginContainer/Master" unique_id=791609891 groups=["setting"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+ticks_position = 3
+metadata/_edit_use_anchors_ = true
+metadata/hint_text = "HELP_MASTER"
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=2120538736]
+stream = ExtResource("3_25sha")
