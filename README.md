@@ -56,4 +56,9 @@ Also, the base translation for the UI is located in `res://addons/miko.ui/addon/
 
 ## Image Showcase
 
-![
+![Main Menu](screenshots/1.png)
+![Settings at Video](screenshots/2.png)
+![Settings at Input](screenshots/3.png)
+![Load Save Menu](screenshots/4.png)
+![Level Select Menu](screenshots/5.png)
+![Pause Menu](screenshots/6.png)
